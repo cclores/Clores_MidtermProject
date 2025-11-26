@@ -4,13 +4,21 @@
         @include('partials.head')
     </head>
     <body class="min-h-screen bg-white dark:bg-zinc-800">
-        <flux:sidebar sticky stashable class="border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
+        <flux:sidebar sticky stashable class="border-e border-gray-200 bg-linear-to-b from-white to-gray-50 dark:border-gray-700 dark:bg-linear-to-b dark:from-gray-900 dark:to-gray-800">
             <flux:sidebar.toggle class="lg:hidden" icon="x-mark" />
 
-            <a href="{{ route('dashboard') }}" class="me-5 flex items-center space-x-2 rtl:space-x-reverse" wire:navigate>
-                <x-app-logo />
-            </a>
+            <!-- Sidebar Header with Title -->
+            <div class="mb-8">
+                <a href="{{ route('dashboard') }}" class="mb-4 flex items-center space-x-2 rtl:space-x-reverse" wire:navigate>
+                    <x-app-logo />
+                </a>
+                <div class="px-2">
+                    <h1 class="text-lg font-bold text-gray-900 dark:text-white">Restaurant Management System</h1>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Kitchen & Menu Operations</p>
+                </div>
+            </div>
 
+            <!-- Navigation -->
             <flux:navlist variant="outline">
                 <flux:navlist.group :heading="__('Management')" class="grid">
                     <flux:navlist.item
@@ -18,16 +26,18 @@
                         :href="route('dashboard')"
                         :current="request()->routeIs('dashboard')"
                         wire:navigate
+                        class="transition-all duration-200"
                     >
-                        {{ __('Menu Items') }}
+                        <span class="font-medium">{{ __('Menu Items') }}</span>
                     </flux:navlist.item>
                     <flux:navlist.item
                         icon="layout-grid"
                         :href="route('categories.index')"
                         :current="request()->routeIs('categories.*')"
                         wire:navigate
+                        class="transition-all duration-200"
                     >
-                        {{ __('Categories') }}
+                        <span class="font-medium">{{ __('Categories') }}</span>
                     </flux:navlist.item>
                 </flux:navlist.group>
             </flux:navlist>

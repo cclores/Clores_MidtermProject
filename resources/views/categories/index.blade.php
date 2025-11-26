@@ -6,33 +6,59 @@
             </div>
         @endif
 
-        <div class="grid gap-4 md:grid-cols-3">
-            <div class="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
-                <p class="text-sm font-medium text-zinc-500">Categories</p>
-                <p class="mt-3 text-3xl font-semibold text-zinc-900 dark:text-white">{{ number_format($categories->total()) }}</p>
-                <p class="text-xs text-zinc-500">Menu sections available</p>
+        <div class="grid gap-6 md:grid-cols-3">
+            <!-- KPI Card 1: Total Categories -->
+            <div class="kpi-card">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <p class="kpi-label">Categories</p>
+                        <p class="kpi-value">{{ number_format($categories->total()) }}</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-500 mt-1">Menu sections available</p>
+                    </div>
+                    <svg class="kpi-icon h-10 w-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+                    </svg>
+                </div>
             </div>
-            <div class="rounded-2xl border border-amber-200 bg-amber-50 p-6 shadow-sm dark:border-amber-800 dark:bg-amber-900/40">
-                <p class="text-sm font-medium text-amber-700 dark:text-amber-200">Unassigned Dishes</p>
-                <p class="mt-3 text-3xl font-semibold text-amber-900 dark:text-white">{{ number_format($stats['unassignedItems']) }}</p>
-                <p class="text-xs text-amber-700/80 dark:text-amber-100/80">Need a home category</p>
+
+            <!-- KPI Card 2: Unassigned Dishes -->
+            <div class="kpi-card">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <p class="kpi-label">Unassigned Dishes</p>
+                        <p class="kpi-value">{{ number_format($stats['unassignedItems']) }}</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-500 mt-1">Need a home category</p>
+                    </div>
+                    <svg class="kpi-icon h-10 w-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4v2m0 0v2m0-4v-2m0 0V9m0 4h2m-2 0h-2"/>
+                    </svg>
+                </div>
             </div>
-            <div class="rounded-2xl border border-indigo-200 bg-indigo-50 p-6 shadow-sm dark:border-indigo-800 dark:bg-indigo-900/40">
-                <p class="text-sm font-medium text-indigo-700 dark:text-indigo-100">Recently Updated</p>
-                <p class="mt-3 text-3xl font-semibold text-indigo-900 dark:text-white">{{ number_format($stats['recentlyUpdated']) }}</p>
-                <p class="text-xs text-indigo-700/80 dark:text-indigo-100/70">Refreshed in the last 30 days</p>
+
+            <!-- KPI Card 3: Recently Updated -->
+            <div class="kpi-card">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <p class="kpi-label">Recently Updated</p>
+                        <p class="kpi-value">{{ number_format($stats['recentlyUpdated']) }}</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-500 mt-1">Refreshed in the last 30 days</p>
+                    </div>
+                    <svg class="kpi-icon h-10 w-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
             </div>
         </div>
 
         <div class="grid gap-6 lg:grid-cols-3">
-            <div class="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
-                <h2 class="text-lg font-semibold text-zinc-900 dark:text-white">Add Category</h2>
-                <p class="text-sm text-zinc-500">Group dishes by course, cuisine, or kitchen station.</p>
+            <div class="card">
+                <h2 class="section-title">Add Category</h2>
+                <p class="section-subtitle">Group dishes by course, cuisine, or kitchen station.</p>
 
                 @if ($errors->getBag('createCategory')->isNotEmpty())
-                    <div class="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700 dark:border-rose-800 dark:bg-rose-900/40 dark:text-rose-100">
+                    <div class="alert alert-error mt-4">
                         <p class="font-semibold">Please fix the highlighted fields.</p>
-                        <ul class="list-disc pl-5">
+                        <ul class="list-disc pl-5 mt-2">
                             @foreach ($errors->getBag('createCategory')->all() as $message)
                                 <li>{{ $message }}</li>
                             @endforeach
@@ -40,120 +66,125 @@
                     </div>
                 @endif
 
-                <form action="{{ route('categories.store') }}" method="POST" class="mt-4 space-y-4">
+                <form action="{{ route('categories.store') }}" method="POST" class="mt-6 space-y-5">
                     @csrf
-                    <div>
-                        <label class="text-sm font-medium text-zinc-700 dark:text-zinc-100">Name</label>
+                    <div class="form-group">
+                        <label class="form-label">Name</label>
                         <input
                             type="text"
                             name="name"
                             value="{{ old('name') }}"
-                            class="mt-1 w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm text-zinc-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
+                            class="form-input"
                             required
                         />
                         @error('name', 'createCategory')
-                            <p class="mt-1 text-xs text-rose-500">{{ $message }}</p>
+                            <p class="form-error">{{ $message }}</p>
                         @enderror
                     </div>
-                    <div>
-                        <label class="text-sm font-medium text-zinc-700 dark:text-zinc-100">Kitchen Station</label>
+                    <div class="form-group">
+                        <label class="form-label">Kitchen Station</label>
                         <input
                             type="text"
                             name="kitchen_station"
                             value="{{ old('kitchen_station') }}"
-                            class="mt-1 w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm text-zinc-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
+                            class="form-input"
                             placeholder="Grill, Pastry, Salad Bar"
                         />
                         @error('kitchen_station', 'createCategory')
-                            <p class="mt-1 text-xs text-rose-500">{{ $message }}</p>
+                            <p class="form-error">{{ $message }}</p>
                         @enderror
                     </div>
-                    <div>
-                        <label class="text-sm font-medium text-zinc-700 dark:text-zinc-100">Serving Period</label>
+                    <div class="form-group">
+                        <label class="form-label">Serving Period</label>
                         <input
                             type="text"
                             name="serving_period"
                             value="{{ old('serving_period') }}"
-                            class="mt-1 w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm text-zinc-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
+                            class="form-input"
                             placeholder="Breakfast, All-day, Seasonal"
                         />
                         @error('serving_period', 'createCategory')
-                            <p class="mt-1 text-xs text-rose-500">{{ $message }}</p>
+                            <p class="form-error">{{ $message }}</p>
                         @enderror
                     </div>
-                    <div>
-                        <label class="text-sm font-medium text-zinc-700 dark:text-zinc-100">Icon / Emoji</label>
+                    <div class="form-group">
+                        <label class="form-label">Icon / Emoji</label>
                         <input
                             type="text"
                             name="icon"
                             value="{{ old('icon') }}"
-                            class="mt-1 w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm text-zinc-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
+                            class="form-input"
                             placeholder="🥗, 🍜, 🍰"
                         />
                         @error('icon', 'createCategory')
-                            <p class="mt-1 text-xs text-rose-500">{{ $message }}</p>
+                            <p class="form-error">{{ $message }}</p>
                         @enderror
                     </div>
-                    <div>
-                        <label class="text-sm font-medium text-zinc-700 dark:text-zinc-100">Description</label>
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
                         <textarea
                             name="description"
                             rows="4"
-                            class="mt-1 w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm text-zinc-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
+                            class="form-input"
                             placeholder=""
                         >{{ old('description') }}</textarea>
                         @error('description', 'createCategory')
-                            <p class="mt-1 text-xs text-rose-500">{{ $message }}</p>
+                            <p class="form-error">{{ $message }}</p>
                         @enderror
                     </div>
 
                     <button
                         type="submit"
-                        class="w-full rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        class="w-full btn-primary justify-center"
                     >
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                        </svg>
                         Create Category
                     </button>
                 </form>
             </div>
 
-            <div class="lg:col-span-2 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
-                <div class="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+            <div class="lg:col-span-2 card">
+                <div class="flex flex-col gap-2 md:flex-row md:items-center md:justify-between mb-6">
                     <div>
-                        <h2 class="text-lg font-semibold text-zinc-900 dark:text-white">Category Directory</h2>
-                        <p class="text-sm text-zinc-500">Keep dishes organized by flavor profile and service window.</p>
+                        <h2 class="section-title">Category Directory</h2>
+                        <p class="section-subtitle">Keep dishes organized by flavor profile and service window.</p>
                     </div>
-                    <span class="text-xs font-semibold uppercase tracking-wide text-zinc-500">{{ $categories->total() }} total</span>
+                    <span class="inline-block rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-700 dark:bg-gray-800 dark:text-gray-300">{{ $categories->total() }} total</span>
                 </div>
 
-                <div class="mt-4 overflow-x-auto">
-                    <table class="min-w-full divide-y divide-zinc-200 text-sm dark:divide-zinc-700">
-                        <thead class="bg-zinc-50 text-xs uppercase tracking-wide text-zinc-500 dark:bg-zinc-800 dark:text-zinc-300">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200 text-sm dark:divide-gray-700">
+                        <thead>
                             <tr>
-                                <th class="px-4 py-3 text-left">Category</th>
-                                <th class="px-4 py-3 text-left">Menu Items</th>
-                                <th class="px-4 py-3 text-left">Serving Details</th>
-                                <th class="px-4 py-3 text-left">Actions</th>
+                                <th class="table-header">Category</th>
+                                <th class="table-header">Menu Items</th>
+                                <th class="table-header">Serving Details</th>
+                                <th class="table-header">Actions</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-zinc-100 dark:divide-zinc-800">
+                        <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
                             @forelse ($categories as $category)
                                 @php
                                     $bag = "updateCategory{$category->id}";
                                     $bagHasErrors = $errors->getBag($bag)->isNotEmpty();
                                 @endphp
-                                <tr class="align-top">
-                                    <td class="px-4 py-4">
-                                        <div class="font-semibold text-zinc-900 dark:text-white">
+                                <tr class="align-top hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+                                    <td class="table-cell">
+                                        <div class="font-semibold text-gray-900 dark:text-white">
                                             {{ $category->icon ?? '🍽️' }} {{ $category->name }}
                                         </div>
-                                        <div class="text-xs text-zinc-500">{{ $category->kitchen_station ?? 'Station TBD' }}</div>
+                                        <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">{{ $category->kitchen_station ?? 'Station TBD' }}</div>
                                     </td>
-                                    <td class="px-4 py-4 text-zinc-700 dark:text-zinc-100">
-                                        {{ $category->menu_items_count }} {{ \Illuminate\Support\Str::plural('dish', $category->menu_items_count) }}
+                                    <td class="table-cell">
+                                        <span class="inline-block badge badge-info">{{ $category->menu_items_count }} {{ \Illuminate\Support\Str::plural('dish', $category->menu_items_count) }}</span>
                                     </td>
-                                    <td class="px-4 py-4 text-zinc-700 dark:text-zinc-100">
-                                        <span class="block text-xs text-zinc-500">{{ $category->serving_period ?? 'All day' }}</span>
-                                        <span class="text-xs text-zinc-500">{{ \Illuminate\Support\Str::limit($category->description ?? 'No description', 60) }}</span>
+                                    <td class="table-cell">
+                                        <div class="space-y-1">
+                                            <span class="block text-xs font-medium text-gray-700 dark:text-gray-300">{{ $category->serving_period ?? 'All day' }}</span>
+                                            <span class="text-xs text-gray-500 dark:text-gray-400">{{ \Illuminate\Support\Str::limit($category->description ?? 'No description', 60) }}</span>
+                                        </div>
                                     </td>
                                     <td class="px-4 py-4">
                                         <div class="flex flex-wrap gap-2">
@@ -204,68 +235,68 @@
                                                 </div>
 
                                                 <div>
-                                                    <label class="text-sm font-medium text-zinc-700 dark:text-zinc-100">Name</label>
+                                                    <label class="form-label">Name</label>
                                                     <input
                                                         type="text"
                                                         name="name"
                                                         value="{{ $bagHasErrors ? old('name') : $category->name }}"
-                                                        class="mt-1 w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm text-zinc-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
+                                                        class="form-input"
                                                         required
                                                     />
                                                     @error('name', $bag)
-                                                        <p class="mt-1 text-xs text-rose-500">{{ $message }}</p>
+                                                        <p class="form-error">{{ $message }}</p>
                                                     @enderror
                                                 </div>
 
                                                 <div class="grid gap-4 md:grid-cols-2">
-                                                    <div>
-                                                        <label class="text-sm font-medium text-zinc-700 dark:text-zinc-100">Kitchen Station</label>
+                                                    <div class="form-group">
+                                                        <label class="form-label">Kitchen Station</label>
                                                         <input
                                                             type="text"
                                                             name="kitchen_station"
                                                             value="{{ $bagHasErrors ? old('kitchen_station') : $category->kitchen_station }}"
-                                                            class="mt-1 w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm text-zinc-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
+                                                            class="form-input"
                                                         />
                                                         @error('kitchen_station', $bag)
-                                                            <p class="mt-1 text-xs text-rose-500">{{ $message }}</p>
+                                                            <p class="form-error">{{ $message }}</p>
                                                         @enderror
                                                     </div>
-                                                    <div>
-                                                        <label class="text-sm font-medium text-zinc-700 dark:text-zinc-100">Serving Period</label>
+                                                    <div class="form-group">
+                                                        <label class="form-label">Serving Period</label>
                                                         <input
                                                             type="text"
                                                             name="serving_period"
                                                             value="{{ $bagHasErrors ? old('serving_period') : $category->serving_period }}"
-                                                            class="mt-1 w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm text-zinc-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
+                                                            class="form-input"
                                                         />
                                                         @error('serving_period', $bag)
-                                                            <p class="mt-1 text-xs text-rose-500">{{ $message }}</p>
+                                                            <p class="form-error">{{ $message }}</p>
                                                         @enderror
                                                     </div>
                                                 </div>
 
-                                                <div>
-                                                    <label class="text-sm font-medium text-zinc-700 dark:text-zinc-100">Icon / Emoji</label>
+                                                <div class="form-group">
+                                                    <label class="form-label">Icon / Emoji</label>
                                                     <input
                                                         type="text"
                                                         name="icon"
                                                         value="{{ $bagHasErrors ? old('icon') : $category->icon }}"
-                                                        class="mt-1 w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm text-zinc-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
+                                                        class="form-input"
                                                     />
                                                     @error('icon', $bag)
-                                                        <p class="mt-1 text-xs text-rose-500">{{ $message }}</p>
+                                                        <p class="form-error">{{ $message }}</p>
                                                     @enderror
                                                 </div>
 
-                                                <div>
-                                                    <label class="text-sm font-medium text-zinc-700 dark:text-zinc-100">Description</label>
+                                                <div class="form-group">
+                                                    <label class="form-label">Description</label>
                                                     <textarea
                                                         name="description"
                                                         rows="4"
-                                                        class="mt-1 w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm text-zinc-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
+                                                        class="form-input"
                                                     >{{ $bagHasErrors ? old('description') : $category->description }}</textarea>
                                                     @error('description', $bag)
-                                                        <p class="mt-1 text-xs text-rose-500">{{ $message }}</p>
+                                                        <p class="form-error">{{ $message }}</p>
                                                     @enderror
                                                 </div>
 
@@ -283,8 +314,8 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="4" class="px-4 py-6 text-center text-sm text-zinc-500 dark:text-zinc-300">
-                                        No categories yet. Use the form on the left to create one.
+                                    <td colspan="4" class="px-6 py-8 text-center">
+                                        <p class="text-sm text-gray-500 dark:text-gray-400">No categories yet. Use the form on the left to create one.</p>
                                     </td>
                                 </tr>
                             @endforelse
@@ -292,9 +323,11 @@
                     </table>
                 </div>
 
-                <div class="mt-4">
-                    {{ $categories->links() }}
-                </div>
+                @if ($categories->hasPages())
+                    <div class="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
+                        {{ $categories->links() }}
+                    </div>
+                @endif
             </div>
         </div>
     </div>

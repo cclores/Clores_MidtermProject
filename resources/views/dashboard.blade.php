@@ -11,44 +11,64 @@
             </div>
         @endif
 
-        <div class="grid gap-4 md:grid-cols-3">
-            <div class="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
-                <p class="text-sm font-medium text-zinc-500">Total Menu Items</p>
-                <p class="mt-3 text-3xl font-semibold text-zinc-900 dark:text-white">
-                    {{ number_format($stats['totalMenuItems']) }}
-                </p>
-                <p class="text-xs text-zinc-500">Across every menu section</p>
+        <div class="grid gap-6 md:grid-cols-3">
+            <!-- KPI Card 1: Total Menu Items -->
+            <div class="kpi-card">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <p class="kpi-label">Total Menu Items</p>
+                        <p class="kpi-value">{{ number_format($stats['totalMenuItems']) }}</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-500 mt-1">Across every menu section</p>
+                    </div>
+                    <svg class="kpi-icon h-10 w-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                </div>
             </div>
-            <div class="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
-                <p class="text-sm font-medium text-zinc-500">Active Categories</p>
-                <p class="mt-3 text-3xl font-semibold text-zinc-900 dark:text-white">
-                    {{ number_format($stats['activeCategories']) }}
-                </p>
-                <p class="text-xs text-zinc-500">Serving at least one dish</p>
+
+            <!-- KPI Card 2: Active Categories -->
+            <div class="kpi-card">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <p class="kpi-label">Active Categories</p>
+                        <p class="kpi-value">{{ number_format($stats['activeCategories']) }}</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-500 mt-1">Serving at least one dish</p>
+                    </div>
+                    <svg class="kpi-icon h-10 w-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+                    </svg>
+                </div>
             </div>
-            <div class="rounded-2xl border border-indigo-200 bg-indigo-50 p-6 shadow-sm dark:border-indigo-800 dark:bg-indigo-900/40">
-                <p class="text-sm font-medium text-indigo-700 dark:text-indigo-200">Available Today</p>
-                <p class="mt-3 text-3xl font-semibold text-indigo-900 dark:text-white">
-                    {{ number_format($stats['availableItems']) }}
-                </p>
-                <p class="text-xs text-indigo-700/80 dark:text-indigo-100/70">Kitchen-ready dishes</p>
+
+            <!-- KPI Card 3: Available Today -->
+            <div class="kpi-card">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <p class="kpi-label">Available Today</p>
+                        <p class="kpi-value">{{ number_format($stats['availableItems']) }}</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-500 mt-1">Kitchen-ready dishes</p>
+                    </div>
+                    <svg class="kpi-icon h-10 w-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
             </div>
         </div>
 
         <div class="grid gap-6 lg:grid-cols-3">
-            <div class="lg:col-span-2 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
-                <div class="mb-4 flex items-center justify-between">
+            <div class="lg:col-span-2 card">
+                <div class="mb-6 flex items-start justify-between">
                     <div>
-                        <h2 class="text-lg font-semibold text-zinc-900 dark:text-white">Add Menu Item</h2>
-                        <p class="text-sm text-zinc-500">Publish a new dish with pricing, availability, and category.</p>
+                        <h2 class="section-title">Add Menu Item</h2>
+                        <p class="section-subtitle">Publish a new dish with pricing, availability, and category.</p>
                     </div>
-                    <span class="text-xs font-semibold uppercase text-emerald-600">Kitchen Form</span>
+                    <span class="inline-block rounded-full bg-indigo-100 px-3 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300">Kitchen Form</span>
                 </div>
 
                 @if ($errors->getBag('createMenuItem')->isNotEmpty())
-                    <div class="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700 dark:border-rose-800 dark:bg-rose-900/40 dark:text-rose-100">
+                    <div class="alert alert-error mb-4">
                         <p class="font-semibold">Please correct the fields below.</p>
-                        <ul class="list-disc pl-5">
+                        <ul class="list-disc pl-5 mt-2">
                             @foreach ($errors->getBag('createMenuItem')->all() as $message)
                                 <li>{{ $message }}</li>
                             @endforeach
@@ -56,213 +76,237 @@
                     </div>
                 @endif
 
-                <form action="{{ route('menu-items.store') }}" method="POST" class="space-y-4">
+                <form action="{{ route('menu-items.store') }}" method="POST" class="space-y-6">
                     @csrf
-                    <div class="grid gap-4 md:grid-cols-2">
-                        <div>
-                            <label class="text-sm font-medium text-zinc-700 dark:text-zinc-100">Dish Code</label>
-                            <input
-                                type="text"
-                                name="item_code"
-                                value="{{ old('item_code') }}"
-                                class="mt-1 w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm text-zinc-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
-                                placeholder=""
-                                required
-                            />
-                            @error('item_code', 'createMenuItem')
-                                <p class="mt-1 text-xs text-rose-500">{{ $message }}</p>
-                            @enderror
-                        </div>
-                        <div>
-                            <label class="text-sm font-medium text-zinc-700 dark:text-zinc-100">Dish Name</label>
-                            <input
-                                type="text"
-                                name="name"
-                                value="{{ old('name') }}"
-                                class="mt-1 w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm text-zinc-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
-                                placeholder=""
-                                required
-                            />
-                            @error('name', 'createMenuItem')
-                                <p class="mt-1 text-xs text-rose-500">{{ $message }}</p>
-                            @enderror
-                        </div>
-                    </div>
-
-                    <div class="grid gap-4 md:grid-cols-2">
-                        <div>
-                            <label class="text-sm font-medium text-zinc-700 dark:text-zinc-100">Category</label>
-                            <select
-                                name="category_id"
-                                class="mt-1 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
-                            >
-                                <option value="">Uncategorized</option>
-                                @foreach ($categories as $category)
-                                    <option value="{{ $category->id }}" @selected(old('category_id') == $category->id)>{{ $category->name }}</option>
-                                @endforeach
-                            </select>
-                            @error('category_id', 'createMenuItem')
-                                <p class="mt-1 text-xs text-rose-500">{{ $message }}</p>
-                            @enderror
-                        </div>
-                        <div>
-                            <label class="text-sm font-medium text-zinc-700 dark:text-zinc-100">Meal Type</label>
-                            <select
-                                name="meal_type"
-                                class="mt-1 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
-                                required
-                            >
-                                <option value="">Select meal type</option>
-                                @foreach ($mealTypes as $type)
-                                    <option value="{{ $type }}" @selected(old('meal_type') === $type)>{{ $type }}</option>
-                                @endforeach
-                            </select>
-                            @error('meal_type', 'createMenuItem')
-                                <p class="mt-1 text-xs text-rose-500">{{ $message }}</p>
-                            @enderror
-                        </div>
-                    </div>
-
-                    <div class="grid gap-4 md:grid-cols-3">
-                        <div>
-                            <label class="text-sm font-medium text-zinc-700 dark:text-zinc-100">Price (₱)</label>
-                            <input
-                                type="number"
-                                min="0"
-                                step="0.01"
-                                name="price"
-                                value="{{ old('price') }}"
-                                class="mt-1 w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm text-zinc-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
-                                placeholder="450.00"
-                                required
-                            />
-                            @error('price', 'createMenuItem')
-                                <p class="mt-1 text-xs text-rose-500">{{ $message }}</p>
-                            @enderror
-                        </div>
-                        <div>
-                            <label class="text-sm font-medium text-zinc-700 dark:text-zinc-100">Serving Size</label>
-                            <input
-                                type="text"
-                                name="serving_size"
-                                value="{{ old('serving_size') }}"
-                                class="mt-1 w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm text-zinc-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
-                                placeholder=""
-                            />
-                            @error('serving_size', 'createMenuItem')
-                                <p class="mt-1 text-xs text-rose-500">{{ $message }}</p>
-                            @enderror
-                        </div>
-                        <div>
-                            <label class="text-sm font-medium text-zinc-700 dark:text-zinc-100">Prep Time (mins)</label>
-                            <input
-                                type="number"
-                                min="0"
-                                name="prep_time_minutes"
-                                value="{{ old('prep_time_minutes') }}"
-                                class="mt-1 w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm text-zinc-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
-                                placeholder="15"
-                            />
-                            @error('prep_time_minutes', 'createMenuItem')
-                                <p class="mt-1 text-xs text-rose-500">{{ $message }}</p>
-                            @enderror
-                        </div>
-                    </div>
-
-                    <div class="grid gap-4 md:grid-cols-3">
-                        <div>
-                            <label class="text-sm font-medium text-zinc-700 dark:text-zinc-100">Calories</label>
-                            <input
-                                type="number"
-                                min="0"
-                                name="calories"
-                                value="{{ old('calories') }}"
-                                class="mt-1 w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm text-zinc-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
-                                placeholder="520"
-                            />
-                            @error('calories', 'createMenuItem')
-                                <p class="mt-1 text-xs text-rose-500">{{ $message }}</p>
-                            @enderror
-                        </div>
-                        <div>
-                            <label class="text-sm font-medium text-zinc-700 dark:text-zinc-100">Spice Level</label>
-                            <select
-                                name="spice_level"
-                                class="mt-1 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
-                            >
-                                <option value="">No heat</option>
-                                @foreach ($spiceLevels as $level)
-                                    <option value="{{ $level }}" @selected(old('spice_level') === $level)>{{ $level }}</option>
-                                @endforeach
-                            </select>
-                            @error('spice_level', 'createMenuItem')
-                                <p class="mt-1 text-xs text-rose-500">{{ $message }}</p>
-                            @enderror
-                        </div>
-                        <div class="flex items-center gap-3 rounded-xl border border-zinc-200 px-3 py-3 dark:border-zinc-700">
-                            <div class="flex items-center gap-2">
+                    <!-- Basic Information Section -->
+                    <div>
+                        <h3 class="mb-4 text-sm font-semibold text-gray-700 dark:text-gray-200 uppercase tracking-wide">Basic Information</h3>
+                        <div class="grid gap-4 md:grid-cols-2">
+                            <div class="form-group">
+                                <label class="form-label">Dish Code</label>
                                 <input
-                                    type="checkbox"
-                                    name="is_available"
-                                    value="1"
-                                    class="h-4 w-4 rounded border-zinc-300 text-indigo-600 focus:ring-indigo-500"
-                                    @checked(old('is_available', true))
+                                    type="text"
+                                    name="item_code"
+                                    value="{{ old('item_code') }}"
+                                    class="form-input"
+                                    required
                                 />
-                                <span class="text-sm font-medium text-zinc-700 dark:text-zinc-100">Available today</span>
+                                @error('item_code', 'createMenuItem')
+                                    <p class="form-error">{{ $message }}</p>
+                                @enderror
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Dish Name</label>
+                                <input
+                                    type="text"
+                                    name="name"
+                                    value="{{ old('name') }}"
+                                    class="form-input"
+                                    required
+                                />
+                                @error('name', 'createMenuItem')
+                                    <p class="form-error">{{ $message }}</p>
+                                @enderror
                             </div>
                         </div>
                     </div>
 
+                    <!-- Categorization Section -->
                     <div>
-                        <label class="text-sm font-medium text-zinc-700 dark:text-zinc-100">Description</label>
-                        <textarea
-                            name="description"
-                            rows="3"
-                            class="mt-1 w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm text-zinc-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
-                            placeholder="Highlight key ingredients and plating notes."
-                        >{{ old('description') }}</textarea>
-                        @error('description', 'createMenuItem')
-                            <p class="mt-1 text-xs text-rose-500">{{ $message }}</p>
-                        @enderror
+                        <h3 class="mb-4 text-sm font-semibold text-gray-700 dark:text-gray-200 uppercase tracking-wide">Categorization</h3>
+                        <div class="grid gap-4 md:grid-cols-2">
+                            <div class="form-group">
+                                <label class="form-label">Category</label>
+                                <select
+                                    name="category_id"
+                                    class="form-select"
+                                >
+                                    <option value="">Uncategorized</option>
+                                    @foreach ($categories as $category)
+                                        <option value="{{ $category->id }}" @selected(old('category_id') == $category->id)>{{ $category->name }}</option>
+                                    @endforeach
+                                </select>
+                                @error('category_id', 'createMenuItem')
+                                    <p class="form-error">{{ $message }}</p>
+                                @enderror
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Meal Type</label>
+                                <select
+                                    name="meal_type"
+                                    class="form-select"
+                                    required
+                                >
+                                    <option value="">Select meal type</option>
+                                    @foreach ($mealTypes as $type)
+                                        <option value="{{ $type }}" @selected(old('meal_type') === $type)>{{ $type }}</option>
+                                    @endforeach
+                                </select>
+                                @error('meal_type', 'createMenuItem')
+                                    <p class="form-error">{{ $message }}</p>
+                                @enderror
+                            </div>
+                        </div>
                     </div>
 
+                    <!-- Pricing & Preparation -->
                     <div>
-                        <label class="text-sm font-medium text-zinc-700 dark:text-zinc-100">Allergens</label>
-                        <textarea
-                            name="allergens"
-                            rows="2"
-                            class="mt-1 w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm text-zinc-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
-                            placeholder="Contains gluten, dairy, shellfish..."
-                        >{{ old('allergens') }}</textarea>
-                        @error('allergens', 'createMenuItem')
-                            <p class="mt-1 text-xs text-rose-500">{{ $message }}</p>
-                        @enderror
+                        <h3 class="mb-4 text-sm font-semibold text-gray-700 dark:text-gray-200 uppercase tracking-wide">Pricing & Preparation</h3>
+                        <div class="grid gap-4 md:grid-cols-3">
+                            <div class="form-group">
+                                <label class="form-label">Price (₱)</label>
+                                <input
+                                    type="number"
+                                    min="0"
+                                    step="0.01"
+                                    name="price"
+                                    value="{{ old('price') }}"
+                                    class="form-input"
+                                    placeholder="450.00"
+                                    required
+                                />
+                                @error('price', 'createMenuItem')
+                                    <p class="form-error">{{ $message }}</p>
+                                @enderror
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Serving Size</label>
+                                <input
+                                    type="text"
+                                    name="serving_size"
+                                    value="{{ old('serving_size') }}"
+                                    class="form-input"
+                                    placeholder="e.g., 1 serving"
+                                />
+                                @error('serving_size', 'createMenuItem')
+                                    <p class="form-error">{{ $message }}</p>
+                                @enderror
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Prep Time (mins)</label>
+                                <input
+                                    type="number"
+                                    min="0"
+                                    name="prep_time_minutes"
+                                    value="{{ old('prep_time_minutes') }}"
+                                    class="form-input"
+                                    placeholder="15"
+                                />
+                                @error('prep_time_minutes', 'createMenuItem')
+                                    <p class="form-error">{{ $message }}</p>
+                                @enderror
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="flex items-center justify-end">
+                    <!-- Nutrition & Attributes -->
+                    <div>
+                        <h3 class="mb-4 text-sm font-semibold text-gray-700 dark:text-gray-200 uppercase tracking-wide">Nutrition & Attributes</h3>
+                        <div class="grid gap-4 md:grid-cols-3">
+                            <div class="form-group">
+                                <label class="form-label">Calories</label>
+                                <input
+                                    type="number"
+                                    min="0"
+                                    name="calories"
+                                    value="{{ old('calories') }}"
+                                    class="form-input"
+                                    placeholder="520"
+                                />
+                                @error('calories', 'createMenuItem')
+                                    <p class="form-error">{{ $message }}</p>
+                                @enderror
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Spice Level</label>
+                                <select
+                                    name="spice_level"
+                                    class="form-select"
+                                >
+                                    <option value="">No heat</option>
+                                    @foreach ($spiceLevels as $level)
+                                        <option value="{{ $level }}" @selected(old('spice_level') === $level)>{{ $level }}</option>
+                                    @endforeach
+                                </select>
+                                @error('spice_level', 'createMenuItem')
+                                    <p class="form-error">{{ $message }}</p>
+                                @enderror
+                            </div>
+                            <div class="form-group flex items-center gap-3">
+                                <input
+                                    type="checkbox"
+                                    id="is_available"
+                                    name="is_available"
+                                    value="1"
+                                    class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                                    @checked(old('is_available', true))
+                                />
+                                <label for="is_available" class="form-label mt-0!">Available today</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Description & Allergens -->
+                    <div>
+                        <h3 class="mb-4 text-sm font-semibold text-gray-700 dark:text-gray-200 uppercase tracking-wide">Details</h3>
+                        <div class="form-group">
+                            <label class="form-label">Description</label>
+                            <textarea
+                                name="description"
+                                rows="3"
+                                class="form-input"
+                                placeholder="Highlight key ingredients and plating notes."
+                            >{{ old('description') }}</textarea>
+                            @error('description', 'createMenuItem')
+                                <p class="form-error">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Allergens</label>
+                            <textarea
+                                name="allergens"
+                                rows="2"
+                                class="form-input"
+                                placeholder="Contains gluten, dairy, shellfish..."
+                            >{{ old('allergens') }}</textarea>
+                            @error('allergens', 'createMenuItem')
+                                <p class="form-error">{{ $message }}</p>
+                            @enderror
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="flex items-center justify-end gap-3 pt-4 border-t border-gray-200 dark:border-gray-700">
                         <button
                             type="submit"
-                            class="inline-flex items-center rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            class="btn-primary"
                         >
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
                             Save Dish
                         </button>
                     </div>
                 </form>
             </div>
 
-            <div class="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
-                <h2 class="text-lg font-semibold text-zinc-900 dark:text-white">Featured Specials</h2>
-                <p class="text-sm text-zinc-500">Latest dishes added to the menu.</p>
+            <div class="card">
+                <h2 class="section-title">Featured Specials</h2>
+                <p class="section-subtitle">Latest dishes added to the menu.</p>
 
-                <ul class="mt-5 space-y-4">
+                <ul class="mt-5 space-y-3">
                     @forelse ($recentItems as $item)
-                        <li class="rounded-xl border border-zinc-200 p-3 text-sm dark:border-zinc-700">
-                            <p class="font-semibold text-zinc-900 dark:text-white">{{ $item->name }}</p>
-                            <p class="text-xs text-zinc-500">{{ $item->meal_type }} · {{ $item->category->name ?? 'Uncategorized' }}</p>
-                            <p class="text-xs text-zinc-500">₱{{ number_format($item->price, 2) }} · Added {{ $item->created_at?->diffForHumans() }}</p>
+                        <li class="rounded-lg border border-gray-200 p-3 text-sm hover:shadow-sm transition-shadow dark:border-gray-700">
+                            <p class="font-semibold text-gray-900 dark:text-white">{{ $item->name }}</p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">{{ $item->meal_type }} · {{ $item->category->name ?? 'Uncategorized' }}</p>
+                            <div class="flex items-center justify-between mt-2">
+                                <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">₱{{ number_format($item->price, 2) }}</span>
+                                <span class="text-xs text-gray-500 dark:text-gray-400">{{ $item->created_at?->diffForHumans() }}</span>
+                            </div>
                         </li>
                     @empty
-                        <li class="rounded-xl border border-dashed border-zinc-300 p-4 text-sm text-zinc-500 dark:border-zinc-700">
+                        <li class="rounded-lg border border-dashed border-gray-300 p-4 text-sm text-gray-500 dark:border-gray-600">
                             No dishes have been added yet.
                         </li>
                     @endforelse
@@ -270,69 +314,76 @@
             </div>
         </div>
 
-        <div class="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
-            <div class="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+        <div class="card">
+            <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between mb-6">
                 <div>
-                    <h2 class="text-lg font-semibold text-zinc-900 dark:text-white">Menu Inventory</h2>
-                    <p class="text-sm text-zinc-500">Track every dish with pricing, availability, and prep details.</p>
+                    <h2 class="section-title">Menu Inventory</h2>
+                    <p class="section-subtitle">Track every dish with pricing, availability, and prep details.</p>
                 </div>
-                <span class="text-xs font-semibold uppercase tracking-wide text-zinc-500">{{ $menuItems->total() }} dishes</span>
+                <span class="inline-block rounded-full bg-indigo-100 px-3 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300">{{ $menuItems->total() }} dishes</span>
             </div>
 
-            <div class="mt-4 overflow-x-auto">
-                <table class="min-w-full divide-y divide-zinc-200 text-sm dark:divide-zinc-700">
-                    <thead class="bg-zinc-50 text-xs uppercase tracking-wide text-zinc-500 dark:bg-zinc-800 dark:text-zinc-300">
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm">
+                    <thead>
                         <tr>
-                            <th class="px-4 py-3 text-left">Dish</th>
-                            <th class="px-4 py-3 text-left">Category</th>
-                            <th class="px-4 py-3 text-left">Meal</th>
-                            <th class="px-4 py-3 text-left">Price</th>
-                            <th class="px-4 py-3 text-left">Availability</th>
-                            <th class="px-4 py-3 text-left">Prep</th>
-                            <th class="px-4 py-3 text-left">Actions</th>
+                            <th class="table-header">Dish</th>
+                            <th class="table-header">Category</th>
+                            <th class="table-header">Meal</th>
+                            <th class="table-header">Price</th>
+                            <th class="table-header">Availability</th>
+                            <th class="table-header">Prep</th>
+                            <th class="table-header">Actions</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-zinc-100 dark:divide-zinc-800">
+                    <tbody>
                         @forelse ($menuItems as $menuItem)
                             @php
                                 $bag = "updateMenuItem{$menuItem->id}";
                                 $bagHasErrors = $errors->getBag($bag)->isNotEmpty();
                             @endphp
-                            <tr class="align-top">
-                                <td class="px-4 py-4">
-                                    <div class="font-semibold text-zinc-900 dark:text-white">{{ $menuItem->name }}</div>
-                                    <div class="text-xs text-zinc-500">{{ $menuItem->item_code }} · {{ $menuItem->serving_size ?? 'Portion TBD' }}</div>
+                            <tr class="align-top hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+                                <td class="table-cell">
+                                    <div class="font-semibold text-gray-900 dark:text-white">{{ $menuItem->name }}</div>
+                                    <div class="text-xs text-gray-500 dark:text-gray-400">{{ $menuItem->item_code }} · {{ $menuItem->serving_size ?? 'Portion TBD' }}</div>
                                 </td>
-                                <td class="px-4 py-4 text-zinc-700 dark:text-zinc-100">
+                                <td class="table-cell">
                                     {{ $menuItem->category->name ?? 'Uncategorized' }}
                                 </td>
-                                <td class="px-4 py-4 text-zinc-700 dark:text-zinc-100">
+                                <td class="table-cell">
                                     {{ $menuItem->meal_type }}
                                 </td>
-                                <td class="px-4 py-4 text-zinc-700 dark:text-zinc-100">
-                                    ₱{{ number_format($menuItem->price, 2) }}
+                                <td class="table-cell">
+                                    <span class="font-semibold">₱{{ number_format($menuItem->price, 2) }}</span>
                                 </td>
-                                <td class="px-4 py-4 text-zinc-700 dark:text-zinc-100">
-                                    <span class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium {{ $menuItem->is_available ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-100' : 'bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-100' }}">
-                                        <span class="h-2 w-2 rounded-full {{ $menuItem->is_available ? 'bg-emerald-500' : 'bg-rose-500' }}"></span>
-                                        {{ $menuItem->is_available ? 'Available' : '86\'d' }}
-                                    </span>
+                                <td class="table-cell">
+                                    @if ($menuItem->is_available)
+                                        <span class="badge badge-success">
+                                            <span class="h-2 w-2 rounded-full bg-emerald-500 inline-block"></span>
+                                            Available
+                                        </span>
+                                    @else
+                                        <span class="badge badge-danger">
+                                            <span class="h-2 w-2 rounded-full bg-red-500 inline-block"></span>
+                                            86'd
+                                        </span>
+                                    @endif
                                 </td>
-                                <td class="px-4 py-4 text-zinc-700 dark:text-zinc-100">
-                                    {{ $menuItem->prep_time_minutes ? $menuItem->prep_time_minutes . ' mins' : '—' }}
+                                <td class="table-cell">
+                                    <span class="text-xs text-gray-600 dark:text-gray-300">{{ $menuItem->prep_time_minutes ? $menuItem->prep_time_minutes . ' min' : '—' }}</span>
                                 </td>
-                                <td class="px-4 py-4">
+                                <td class="table-cell">
                                     <div class="flex flex-wrap gap-2">
-                                    <flux:modal.trigger name="edit-menu-item-{{ $menuItem->id }}">
-                                        <flux:button
-                                            size="sm"
-                                            variant="filled"
-                                            x-data=""
-                                            x-on:click.prevent="$dispatch('open-modal', 'edit-menu-item-{{ $menuItem->id }}')"
-                                        >
-                                            Edit
-                                        </flux:button>
-                                    </flux:modal.trigger>
+                                        <flux:modal.trigger name="edit-menu-item-{{ $menuItem->id }}">
+                                            <flux:button
+                                                size="sm"
+                                                variant="filled"
+                                                x-data=""
+                                                x-on:click.prevent="$dispatch('open-modal', 'edit-menu-item-{{ $menuItem->id }}')"
+                                            >
+                                                Edit
+                                            </flux:button>
+                                        </flux:modal.trigger>
 
                                         <form
                                             method="POST"
@@ -560,8 +611,8 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="7" class="px-4 py-6 text-center text-sm text-zinc-500 dark:text-zinc-300">
-                                    No menu items yet. Use the form above to add the first dish.
+                                <td colspan="7" class="px-6 py-8 text-center">
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">No menu items yet. Use the form above to add the first dish.</p>
                                 </td>
                             </tr>
                         @endforelse
@@ -569,9 +620,11 @@
                 </table>
             </div>
 
-            <div class="mt-4">
-                {{ $menuItems->links() }}
-            </div>
+            @if ($menuItems->hasPages())
+                <div class="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
+                    {{ $menuItems->links() }}
+                </div>
+            @endif
         </div>
     </div>
 </x-layouts.app>
