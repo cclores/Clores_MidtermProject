@@ -1,8 +1,13 @@
 <x-layouts.app :title="__('Menu Categories')">
     <div class="space-y-8">
         @if (session('status'))
-            <div class="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-100">
-                {{ session('status') }}
+            <div class="rounded-xl border-2 border-emerald-300 bg-gradient-to-r from-emerald-50 to-green-50 px-4 py-3 text-emerald-900 shadow-md dark:border-emerald-700 dark:from-emerald-900/30 dark:to-green-900/30 dark:text-emerald-100">
+                <div class="flex items-center gap-2">
+                    <svg class="h-5 w-5 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <span class="font-semibold">{{ session('status') }}</span>
+                </div>
             </div>
         @endif
 
@@ -151,7 +156,7 @@
                         <h2 class="section-title">Category Directory</h2>
                         <p class="section-subtitle">Keep dishes organized by flavor profile and service window.</p>
                     </div>
-                    <span class="inline-block rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-700 dark:bg-gray-800 dark:text-gray-300">{{ $categories->total() }} total</span>
+                    <span class="inline-block rounded-full bg-gradient-to-r from-purple-500 to-pink-500 px-4 py-1.5 text-xs font-bold text-white shadow-md">{{ $categories->total() }} total</span>
                 </div>
 
                 <div class="overflow-x-auto">

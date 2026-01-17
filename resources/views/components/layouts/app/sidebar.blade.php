@@ -39,6 +39,15 @@
                     >
                         <span class="font-medium">{{ __('Categories') }}</span>
                     </flux:navlist.item>
+                    <flux:navlist.item
+                        icon="trash"
+                        :href="route('trash.index')"
+                        :current="request()->routeIs('trash.*')"
+                        wire:navigate
+                        class="transition-all duration-200"
+                    >
+                        <span class="font-medium">{{ __('Trash') }}</span>
+                    </flux:navlist.item>
                 </flux:navlist.group>
             </flux:navlist>
 

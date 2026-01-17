@@ -52,11 +52,11 @@ class CategoryController extends Controller
 
     public function destroy(Category $category): RedirectResponse
     {
-        $category->delete();
+        $category->delete(); // Soft delete
 
         return redirect()
             ->route('categories.index')
-            ->with('status', 'Category removed.');
+            ->with('status', 'Category moved to trash.');
     }
 
     /**
